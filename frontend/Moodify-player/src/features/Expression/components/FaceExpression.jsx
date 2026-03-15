@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+ import React, { useEffect, useRef, useState } from "react";
 import { detect, init } from "../utils/utils";
+import { useSong } from "../../Home/hooks/useSong";
 
 
 export default function FaceExpression() {
@@ -9,6 +10,8 @@ export default function FaceExpression() {
 
   const [expression, setExpression] = useState("Detecting...");
   
+  const { handleGetSong } = useSong();
+
   useEffect(() => {
 
     init({landmarkerRef,videoRef,streamRef});
@@ -27,6 +30,13 @@ export default function FaceExpression() {
     };
   }, []);
 
+  const handleDetect = async () => {
+    const mood = await detect({landmarkerRef,videoRef,setExpression});
+    if (mood) {
+      handleGetSong({mood});
+    }
+  };
+
   return (
     <div style={{ textAlign: "center" }}>
       <video
@@ -35,9 +45,7 @@ export default function FaceExpression() {
         playsInline
       />
       <h2>{expression}</h2>
-      <h2 onClick={()=>{
-        detect({landmarkerRef,videoRef,setExpression})
-      }}>detect expression</h2>
+      <h2 onClick={handleDetect}>detect expression</h2>
     </div>
   );
 }

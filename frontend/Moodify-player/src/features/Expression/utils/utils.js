@@ -27,7 +27,7 @@ export const init = async ({landmarkerRef,videoRef,streamRef}) => {
 };
 
 export const detect = ({landmarkerRef,videoRef,setExpression}) => {
-    if (!landmarkerRef.current || !videoRef.current) return;
+    if (!landmarkerRef.current || !videoRef.current) return null;
 
     const results = landmarkerRef.current.detectForVideo(
         videoRef.current,
@@ -48,6 +48,7 @@ export const detect = ({landmarkerRef,videoRef,setExpression}) => {
         const frownRight = getScore("mouthFrownRight");
 
         let currentExpression = "Neutral";
+        let mood = null;
 
 
         console.log(getScore("mouthSmileLeft"))
@@ -55,12 +56,17 @@ export const detect = ({landmarkerRef,videoRef,setExpression}) => {
 
         if (smileLeft > 0.5 && smileRight > 0.5) {
             currentExpression = "Happy 😊";
+            mood = "happy";
         } else if (jawOpen > 0.2 && browUp > 0.2) {
             currentExpression = "Surprised 😲";
+            mood = "surprised";
         } else if (frownLeft > 0.0001 && frownRight > 0.0001) {
             currentExpression = "Sad 😢";
+            mood = "sad";
         }
 
         setExpression(currentExpression);
+        
+        return currentExpression;
     }
 };
