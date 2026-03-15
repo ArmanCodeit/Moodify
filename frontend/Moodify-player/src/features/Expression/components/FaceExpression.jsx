@@ -32,8 +32,14 @@ export default function FaceExpression() {
 
   const handleDetect = async () => {
     const mood = await detect({landmarkerRef,videoRef,setExpression});
-    if (mood) {
-      handleGetSong({mood});
+    if (!mood) {
+      setExpression("Could not detect mood.");
+      return;
+    }
+
+    const song = await handleGetSong({mood});
+    if (!song) {
+      setExpression(`No song found for mood: ${mood}`);
     }
   };
 
