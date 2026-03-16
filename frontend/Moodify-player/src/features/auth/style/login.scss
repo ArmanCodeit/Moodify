@@ -3,10 +3,14 @@
     align-items: center;
     justify-content: center;
     min-height: 100vh;
+    background: #EEAECA;
+    background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
 
     .form-container{
         display: flex;
         flex-direction: column;
+        border: 2px solid whitesmoke;
+        background-color: #bd88bf;
         gap: 1rem;
         padding: 2rem;
         border-radius: 0.5rem;
