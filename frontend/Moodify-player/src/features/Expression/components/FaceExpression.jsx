@@ -47,11 +47,11 @@ export default function FaceExpression() {
     <div style={{ textAlign: "center" }}>
       <video
         ref={videoRef}
-        style={{ width: "400px", borderRadius: "12px" }}
+        style={{ width: "400px", borderRadius: "12px",border: "2px solid darkgray"  }}
         playsInline
       />
       <h2>{expression}</h2>
-      <h2 onClick={handleDetect}>detect expression</h2>
+      <h2 className="detect" onClick={handleDetect}>detect expression</h2>
     </div>
   );
 }

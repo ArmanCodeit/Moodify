@@ -38,17 +38,18 @@ async function uploadSong(req,res){
     // console.log(req.file);
 }
 
-async function getSong(req,res){
-    const {mood} = req.query;
+async function getSong(req, res) {
+    const { mood } = req.query;
 
-    const song = await songModel.findOne({
-        mood: mood
-    })
+    const song = await songModel.aggregate([
+        { $match: { mood: mood } },
+        { $sample: { size: 1 } }
+    ]);
 
     res.status(200).json({
-        message:"song fetched successfully !",
-        song
-    })
+        message: "song fetched successfully !",
+        song: song[0]
+    });
 }
 
 module.exports = {
